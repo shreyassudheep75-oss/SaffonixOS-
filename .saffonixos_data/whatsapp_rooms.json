@@ -1,0 +1,1 @@
+{"verify-wa-1795880946155":[{"id":"rest-1","senderId":"c1","senderName":"Tester1","text":"hello rest","createdAt":"2026-11-28T15:49:06.155Z","status":"delivered"},{"id":"ws-2","senderId":"u1","senderName":"Alice","text":"hello ws","createdAt":"2026-11-28T15:49:06.596Z","status":"delivered"}]}

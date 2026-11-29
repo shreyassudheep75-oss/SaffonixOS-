@@ -1,0 +1,330 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable='true'] {
+    user-select: text;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Hide visible grey scrollbar bars while keeping smooth wheel & touch scrolling */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+:root {
+  --ease-120: cubic-bezier(0.14, 0.96, 0.24, 1);
+  --ease-spring: cubic-bezier(0.12, 1, 0.22, 1);
+  --anim-scale: 1;
+  --sun-x: 32%;
+  --sun-y: 18%;
+  --sun-angle: 132deg;
+  --sun-glint: 0.34;
+  --motion-accel: 0;
+  --tilt-rx: 3.6deg;
+  --tilt-ry: 0deg;
+  --shadow-dx: 0px;
+}
+
+@keyframes saffonixWindowIn {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--win-x, 0px), calc(var(--win-y, 0px) + 10px), 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(var(--win-x, 0px), var(--win-y, 0px), 0) scale(1);
+  }
+}
+
+@keyframes saffonixPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes saffonixFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes saffonixSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes saffonixShutter {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes f1LiveDrift {
+  0% {
+    transform: translate3d(-1.5%, 0%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(1.5%, -0.8%, 0) scale(1.09);
+  }
+  100% {
+    transform: translate3d(-1.5%, 0%, 0) scale(1.06);
+  }
+}
+
+@keyframes f1LiveSweep {
+  0% {
+    transform: translate3d(-110%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(130%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(130%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.anim-120-window {
+  animation: saffonixWindowIn calc(120ms * var(--anim-scale, 1)) var(--ease-spring) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.anim-120-pop {
+  animation: saffonixPopIn calc(100ms * var(--anim-scale, 1)) var(--ease-spring) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.anim-120-fade {
+  animation: saffonixFadeIn calc(95ms * var(--anim-scale, 1)) var(--ease-120) both;
+  will-change: opacity;
+}
+
+.anim-120-slide-up {
+  animation: saffonixSlideUp calc(110ms * var(--anim-scale, 1)) var(--ease-spring) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.anim-120-shutter {
+  animation: saffonixShutter calc(120ms * var(--anim-scale, 1)) var(--ease-120) forwards;
+  will-change: opacity;
+}
+
+.anim-120-f1-live {
+  animation: f1LiveDrift 18s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.anim-120-f1-sweep {
+  animation: f1LiveSweep 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.gpu-120 {
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.gpu-win-transition {
+  transition:
+    transform calc(115ms * var(--anim-scale, 1)) var(--ease-spring),
+    opacity calc(95ms * var(--anim-scale, 1)) var(--ease-120);
+}
+
+.gpu-interactive {
+  backface-visibility: hidden;
+  transition:
+    transform calc(95ms * var(--anim-scale, 1)) var(--ease-spring),
+    opacity calc(95ms * var(--anim-scale, 1)) var(--ease-120);
+}
+
+.gpu-interactive:hover {
+  transform: translate3d(0, -1.5px, 0) scale(1.02);
+}
+
+.gpu-interactive:active {
+  transform: translate3d(0, 0, 0) scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 2px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  height: 40px;
+  letter-spacing: 0.15px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 14px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.15s, border-color 0.15s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 18px;
+  margin-right: 10px;
+  min-width: 18px;
+  width: 18px;
+}
+
+.saffonixos-app-viewport {
+  container-type: inline-size;
+  contain: layout style;
+}
+
+.saffonixos-app-viewport > * {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Lightweight 120 FPS tactile button depth & sunlight glint scoped to open Apps (zero layer explosion / reliable hit-testing) */
+.saffonixos-app-viewport button {
+  touch-action: manipulation;
+  background-image: linear-gradient(
+    var(--sun-angle, 152deg),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 46%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  transition:
+    transform calc(110ms * var(--anim-scale, 1)) var(--ease-spring),
+    background-color calc(110ms * var(--anim-scale, 1)) ease,
+    border-color calc(110ms * var(--anim-scale, 1)) ease,
+    color calc(110ms * var(--anim-scale, 1)) ease,
+    opacity calc(110ms * var(--anim-scale, 1)) ease;
+}
+
+.dark .saffonixos-app-viewport button {
+  background-image: linear-gradient(
+    var(--sun-angle, 152deg),
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+}
+
+.saffonixos-app-viewport button:hover:not(:disabled) {
+  transform: translate3d(0, -0.5px, 0);
+}
+
+.saffonixos-app-viewport button:active:not(:disabled) {
+  transform: translate3d(0, 0.5px, 0) scale(0.97);
+}
+
+.saffonixos-app-viewport button:disabled {
+  transform: none;
+  box-shadow: none;
+  background-image: none;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Saffonixos",
+  "description": "Horizontal iOS-style desktop workspace with boxy window management, private browser, file manager, YouTube, and calculator.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
